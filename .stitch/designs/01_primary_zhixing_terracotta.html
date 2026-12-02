@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif,+Noto+Serif+SC,+serif:wght@100..900&family=Satoshi,+PingFang+SC,+Noto+Sans+SC,+sans-serif:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"sage-verification":"#4E6E58","on-secondary":"#ffffff","terracotta-seal":"#B44C3B","charcoal-ink":"#1A1918","pure-cotton":"#FCFBF8","soft-mineral":"#EFECE4","tertiary-container":"#007a73","on-tertiary-container":"#a9fff6","surface-container-low":"#fff0ee","tertiary":"#005f59","inverse-primary":"#ffb4a7","primary-container":"#b44c3b","on-tertiary":"#ffffff","surface-bright":"#fff8f6","secondary-fixed-dim":"#ccc6bd","surface-container-highest":"#f2dedb","on-background":"#231917","hairline-limestone":"#E2DDD2","surface-container":"#fee9e6","inverse-surface":"#392e2c","primary-fixed":"#ffdad4","warm-alabaster":"#F7F5F0","tertiary-fixed":"#96f3e9","stone-slate":"#6E6A63","outline":"#8a726d","outline-variant":"#ddc0bb","tertiary-fixed-dim":"#7ad6cd","terracotta-mist":"#F3E5E1","secondary-container":"#e8e2d9","on-surface-variant":"#56423e","error":"#ba1a1a","on-surface":"#231917","on-tertiary-fixed-variant":"#00504b","on-error-container":"#93000a","secondary-fixed":"#e8e2d9","inverse-on-surface":"#ffedea","primary":"#943526","on-secondary-fixed-variant":"#4a4640","background":"#fff8f6","on-secondary-container":"#68645d","surface-dim":"#e9d6d2","on-primary":"#ffffff","on-primary-container":"#ffebe8","surface-tint":"#a13e2e","on-error":"#ffffff","surface-variant":"#f2dedb","surface-container-high":"#f8e4e0","on-primary-fixed-variant":"#81271a","on-tertiary-fixed":"#00201e","surface-container-lowest":"#ffffff","error-container":"#ffdad6","on-secondary-fixed":"#1e1b16","surface":"#fff8f6","secondary":"#625e57","primary-fixed-dim":"#ffb4a7","on-primary-fixed":"#400200"},"borderRadius":{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},"spacing":{"gutter":"24px","space-md":"18px","space-xs":"6px","space-xl":"48px","space-lg":"28px","margin":"32px","space-sm":"12px"},"fontFamily":{"mono-data":["\"JetBrains Mono, monospace\""],"headline-lg":["\"Instrument Serif, Noto Serif SC, serif\""],"body-sm":["\"Satoshi, PingFang SC, Noto Sans SC, sans-serif\""],"headline-md":["\"Instrument Serif, Noto Serif SC, serif\""],"body-md":["\"Satoshi, PingFang SC, Noto Sans SC, sans-serif\""]},"fontSize":{"mono-data":["13px",{"lineHeight":"1.4","fontWeight":"400"}],"headline-lg":["32px",{"lineHeight":"1.2","letterSpacing":"-0.02em","fontWeight":"400"}],"body-sm":["14px",{"lineHeight":"1.68","fontWeight":"400"}],"headline-md":["24px",{"lineHeight":"1.3","letterSpacing":"-0.02em","fontWeight":"400"}],"body-md":["15px",{"lineHeight":"1.68","fontWeight":"400"}]}}}}</script></head><body class="bg-warm-alabaster text-charcoal-ink antialiased selection:bg-terracotta-mist selection:text-terracotta-seal"><aside class="fixed left-0 top-0 h-full w-60 bg-warm-alabaster shadow-[1px_0_0_0_rgba(226,221,210,0.6)] z-50 flex flex-col justify-between select-none"><div class="flex flex-col flex-1 overflow-y-auto"><div class="h-14 px-5 flex items-center justify-between shadow-[0_1px_0_0_rgba(226,221,210,0.6)]"><div class="flex items-center gap-2.5"><div class="w-6 h-6 rounded-sm bg-terracotta-seal flex items-center justify-center shadow-[0_2px_6px_rgba(180,76,59,0.25)]"><span class="font-headline-md text-white text-xs leading-none">知</span></div><span class="font-headline-md text-headline-md text-charcoal-ink tracking-tight">知行书房</span></div><button class="w-7 h-7 flex items-center justify-center rounded-sm text-stone-slate hover:bg-soft-mineral hover:text-charcoal-ink transition-colors"><span class="material-symbols-outlined text-[18px]">dock_to_right</span></button></div><div class="p-3"><nav class="flex flex-col gap-1" data-active-classes="bg-soft-mineral text-terracotta-seal font-medium shadow-[0_1px_2px_rgba(26,25,24,0.03)]"><a aria-current="page" class="flex items-center gap-2.5 px-3 py-2 rounded-lg transition-colors bg-soft-mineral text-terracotta-seal font-medium shadow-[0_1px_2px_rgba(26,25,24,0.03)]" data-path="reading-notes" href="#"><span class="material-symbols-outlined text-[18px]">edit_note</span><span>书房笔记</span></a><a class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-body-sm font-body-sm text-stone-slate hover:bg-soft-mineral/60 hover:text-charcoal-ink transition-colors" data-path="cross-book-knowledge-graph" href="#"><span class="material-symbols-outlined text-[18px]">hub</span><span>跨书认知图谱</span></a><a class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-body-sm font-body-sm text-stone-slate hover:bg-soft-mineral/60 hover:text-charcoal-ink transition-colors" data-path="action-review-dashboard" href="#"><span class="material-symbols-outlined text-[18px]">flaky</span><span>践行复盘看板</span></a></nav></div><div class="px-3 pt-2"><div class="px-3 pb-2 flex items-center justify-between"><span class="text-[11px] font-mono-data text-stone-slate uppercase tracking-wider">在读书架</span><span class="text-[11px] font-mono-data text-stone-slate/70">4 本</span></div><nav class="flex flex-col gap-0.5" data-active-classes="bg-pure-cotton text-terracotta-seal font-medium shadow-[0_1px_3px_rgba(26,25,24,0.04)] ring-1 ring-hairline-limestone"><a aria-current="page" class="flex items-center justify-between px-3 py-2 rounded-lg transition-colors bg-pure-cotton text-terracotta-seal font-medium shadow-[0_1px_3px_rgba(26,25,24,0.04)] ring-1 ring-hairline-limestone" data-path="reading-notes" href="#"><span class="truncate">《作品与反馈》</span><span class="text-[11px] font-mono-data text-stone-slate shrink-0 ml-1">12条</span></a><a aria-current="page" class="flex items-center justify-between px-3 py-2 rounded-lg transition-colors bg-pure-cotton text-terracotta-seal font-medium shadow-[0_1px_3px_rgba(26,25,24,0.04)] ring-1 ring-hairline-limestone" data-path="reading-notes" href="#"><span class="truncate">《传习录·知行篇》</span><span class="text-[11px] font-mono-data text-stone-slate/60 shrink-0 ml-1">28条</span></a><a aria-current="page" class="flex items-center justify-between px-3 py-2 rounded-lg transition-colors bg-pure-cotton text-terracotta-seal font-medium shadow-[0_1px_3px_rgba(26,25,24,0.04)] ring-1 ring-hairline-limestone" data-path="reading-notes" href="#"><span class="truncate">《纳瓦尔宝典》</span><span class="text-[11px] font-mono-data text-stone-slate/60 shrink-0 ml-1">9条</span></a><a aria-current="page" class="flex items-center justify-between px-3 py-2 rounded-lg transition-colors bg-pure-cotton text-terracotta-seal font-medium shadow-[0_1px_3px_rgba(26,25,24,0.04)] ring-1 ring-hairline-limestone" data-path="reading-notes" href="#"><span class="truncate">《认知觉醒》</span><span class="text-[11px] font-mono-data text-stone-slate/60 shrink-0 ml-1">16条</span></a><button class="flex items-center gap-1.5 px-3 py-2 mt-1 rounded-lg text-body-sm font-body-sm text-stone-slate/80 hover:text-terracotta-seal hover:bg-soft-mineral/40 transition-colors text-left"><span class="material-symbols-outlined text-[16px]">add</span><span>添加新书</span></button></nav></div></div><div class="p-3 shadow-[0_-1px_0_0_rgba(226,221,210,0.6)] bg-warm-alabaster/60"><div class="flex flex-col gap-1"><a class="flex items-center justify-between px-3 py-2 rounded-lg text-body-sm font-body-sm text-stone-slate hover:bg-soft-mineral hover:text-charcoal-ink transition-colors" data-path="ai-engine-settings" href="#"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px]">smart_toy</span><span>AI 引擎设置</span></div><span class="text-[10px] font-mono-data px-1.5 py-0.5 rounded bg-soft-mineral text-stone-slate border border-hairline-limestone">零Key</span></a><a class="flex items-center gap-2 px-3 py-2 rounded-lg text-body-sm font-body-sm text-stone-slate hover:bg-soft-mineral hover:text-charcoal-ink transition-colors" data-path="local-backup" href="#"><span class="material-symbols-outlined text-[18px]">cloud_sync</span><span>本地备份</span></a></div></div></aside><div class="pl-60"><header class="fixed top-0 left-60 right-0 h-14 bg-warm-alabaster/90 backdrop-blur-md z-40 flex items-center justify-between px-6 shadow-[0_1px_0_0_rgba(226,221,210,0.6)]"><div class="flex items-center gap-3"><div class="flex items-center gap-1.5 text-stone-slate text-body-sm font-body-sm"><span class="text-stone-slate/70">知行工作台</span><span class="text-hairline-limestone">/</span><span class="text-charcoal-ink font-medium">《作品与反馈》</span></div></div><div class="flex items-center gap-4"><div class="flex items-center gap-2 text-stone-slate text-[13px] font-mono-data bg-soft-mineral/60 px-3 py-1 rounded-full shadow-[0_0_0_1px_rgba(226,221,210,0.5)]"><span class="w-1.5 h-1.5 rounded-full bg-sage-verification"></span><span>引擎已就绪</span></div><div class="h-4 w-px bg-hairline-limestone"></div><div class="flex items-center gap-1.5"><button class="w-8 h-8 rounded-full flex items-center justify-center text-stone-slate hover:text-charcoal-ink hover:bg-soft-mineral transition-colors"><span class="material-symbols-outlined text-[19px]">search</span></button><button class="w-8 h-8 rounded-full flex items-center justify-center text-stone-slate hover:text-charcoal-ink hover:bg-soft-mineral transition-colors"><span class="material-symbols-outlined text-[19px]">notifications</span></button></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shadow-[0_2px_4px_rgba(148,53,38,0.2)]"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-14 bg-warm-alabaster min-h-screen"><div class="flex flex-col w-full">
+<div class="w-full max-w-[1440px] mx-auto px-6 py-6 lg:px-8">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- ========================================================================= -->
+<!-- ZONE 1 & 2: Center Editorial Reading & Reflection Stream (Col 1-7, ~60%)   -->
+<!-- ========================================================================= -->
+<section class="lg:col-span-7 flex flex-col space-y-8">
+<!-- 1. Book Masthead Header -->
+<header class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-hairline-limestone/70">
+<div class="space-y-2">
+<div class="flex items-center gap-2">
+<span class="text-[11px] font-mono-data tracking-wider uppercase text-terracotta-seal bg-terracotta-mist/60 px-2 py-0.5 rounded-sm">正在深度研读</span>
+<span class="text-stone-slate/50 font-mono-data text-xs">•</span>
+<span class="text-stone-slate text-body-sm font-body-sm">烟囱 著</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-charcoal-ink tracking-tight">《作品与反馈》</h1>
+<p class="font-mono-data text-mono-data text-stone-slate">
+              12 条摘录感悟 <span class="text-hairline-limestone mx-1">/</span> 3 项核心认知 <span class="text-hairline-limestone mx-1">/</span> <span class="text-terracotta-seal font-medium">1 项反哺中</span>
+</p>
+</div>
+<div class="flex items-center gap-2.5 shrink-0 self-start sm:self-end">
+<button class="px-3.5 py-1.5 rounded-lg bg-pure-cotton text-stone-slate text-body-sm font-body-sm shadow-sm hover:text-charcoal-ink hover:bg-soft-mineral transition-all active:translate-y-[1px] flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[17px]">ios_share</span>
+<span>导出复盘卡</span>
+</button>
+<button class="px-3.5 py-1.5 rounded-lg bg-terracotta-seal text-pure-cotton text-body-sm font-body-sm shadow-sm hover:opacity-95 transition-all active:translate-y-[1px] flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[17px]">auto_awesome</span>
+<span>AI 认知总结</span>
+</button>
+</div>
+</header>
+<!-- 2. Quick Capture Composer -->
+<article class="bg-pure-cotton rounded-xl p-5 shadow-sm space-y-4">
+<div class="flex items-center justify-between">
+<span class="text-[11px] font-mono-data uppercase tracking-wider text-stone-slate flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-terracotta-seal"></span>
+              快速采集与随感
+            </span>
+<button class="text-stone-slate hover:text-terracotta-seal text-body-sm font-body-sm transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">photo_camera</span>
+<span>插入书页实拍划线</span>
+</button>
+</div>
+<div class="space-y-3">
+<div>
+<label class="block text-[12px] font-mono-data text-stone-slate/90 mb-1" for="quote-source">原文来源 / 书页摘录</label>
+<textarea class="w-full bg-soft-mineral/40 rounded-lg p-3 text-body-sm font-body-sm text-charcoal-ink placeholder:text-stone-slate/50 focus:outline-none focus:bg-soft-mineral/70 transition-colors resize-none" id="quote-source" placeholder="在此粘贴书中金句或划线文字..." rows="2"></textarea>
+</div>
+<div>
+<label class="block text-[12px] font-mono-data text-stone-slate/90 mb-1" for="thought-reflection">当下触动与感悟 (支持 Markdown)</label>
+<textarea class="w-full bg-soft-mineral/40 rounded-lg p-3 text-body-sm font-body-sm text-charcoal-ink placeholder:text-stone-slate/50 focus:outline-none focus:bg-soft-mineral/70 transition-colors resize-none" id="thought-reflection" placeholder="写下你的真实洞察，以及准备在生活或工作中如何去践行..." rows="3"></textarea>
+</div>
+</div>
+<div class="pt-2 flex items-center justify-between">
+<div class="flex items-center gap-2 text-stone-slate/70 font-mono-data text-[12px]">
+<span class="px-1.5 py-0.5 rounded bg-soft-mineral text-stone-slate">⌘</span>
+<span>+</span>
+<span class="px-1.5 py-0.5 rounded bg-soft-mineral text-stone-slate">Enter</span>
+<span>即可速记</span>
+</div>
+<button class="px-4 py-1.5 rounded-lg bg-terracotta-seal text-pure-cotton font-body-sm text-body-sm shadow-sm hover:opacity-95 transition-all active:translate-y-[1px] flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[17px]">bookmark_add</span>
+<span>保存记录</span>
+</button>
+</div>
+</article>
+<!-- 3. Chronological Excerpt & Reflection Stream -->
+<div class="space-y-8 pt-2">
+<!-- Entry 1 -->
+<article class="space-y-3.5 pt-6 border-t border-hairline-limestone/80">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="font-body-sm font-medium text-charcoal-ink">第 4 章 · 市场反馈</span>
+<span class="text-hairline-limestone">•</span>
+<span class="text-stone-slate/70 text-body-sm">论直接验证的重要性</span>
+</div>
+<time class="text-stone-slate/60 font-mono-data text-mono-data">22:18</time>
+</div>
+<!-- Inset quotation block -->
+<blockquote class="bg-soft-mineral rounded-r-lg p-4 shadow-sm relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-[3px] bg-terracotta-seal"></div>
+<p class="font-headline-md text-headline-md text-charcoal-ink leading-relaxed">
+                “当你发出一个真正有价值的作品，市场给你的反馈是极度直接、迅速的。你不需要猜对不对，市场会用数据告诉你。”
+              </p>
+</blockquote>
+<!-- Reflection section -->
+<div class="space-y-1.5 pl-1">
+<span class="text-[11px] font-mono-data uppercase tracking-wider text-stone-slate">我的感悟</span>
+<p class="font-body-md text-body-md text-charcoal-ink leading-relaxed">
+                别闷头追求完美，先做出最小作品扔进市场试错。反馈不是对错判决，而是检验想法是否适应当下的试金石。很多人死在迟迟不发布的完美主义里，其实市场毫不在乎准备有多久，只在乎产品能否解渴。
+              </p>
+</div>
+<!-- Tags & Actions -->
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-0.5 rounded-full bg-soft-mineral text-stone-slate text-[12px] font-mono-data">#先做事拿反馈</span>
+<span class="px-2.5 py-0.5 rounded-full bg-soft-mineral text-stone-slate text-[12px] font-mono-data">#作品思维</span>
+</div>
+<button class="text-stone-slate hover:text-terracotta-seal transition-colors flex items-center gap-1 text-[12px] font-mono-data">
+<span class="material-symbols-outlined text-[15px]">send_to_mobile</span>
+<span>推至行动库</span>
+</button>
+</div>
+</article>
+<!-- Entry 2 -->
+<article class="space-y-4 pt-6 border-t border-hairline-limestone/80">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="font-body-sm font-medium text-charcoal-ink">第 6 章 · 持续交付</span>
+<span class="text-hairline-limestone">•</span>
+<span class="text-stone-slate/70 text-body-sm">敏捷实践</span>
+</div>
+<time class="text-stone-slate/60 font-mono-data text-mono-data">昨天 21:05</time>
+</div>
+<!-- Inset quotation block -->
+<blockquote class="bg-soft-mineral rounded-r-lg p-4 shadow-sm relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-[3px] bg-terracotta-seal"></div>
+<p class="font-headline-md text-headline-md text-charcoal-ink leading-relaxed">
+                “与其在脑海里反复推演十个计划，不如用两周交付一个真实可用的小作品，再把过程分享出去。”
+              </p>
+</blockquote>
+<!-- Physical Book Snapshot Card -->
+<div class="flex flex-col sm:flex-row items-center gap-4 bg-pure-cotton p-3 rounded-lg shadow-sm">
+<div class="w-full sm:w-48 h-28 rounded overflow-hidden relative shrink-0 shadow-inner">
+<img class="w-full h-full object-cover" data-alt="Close up photograph of a vintage textured book page with physical pencil underlines on printed serif Chinese typography, warm cinematic natural window daylight casting gentle shadows, linen paper grain visible, warm alabaster tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAA7zFUp8H-d4EPlkQwWJCIHTtl81kPp-ph9BG6uAIyUCyYq-8SdSe2T3VYnBpykB8OBStsnQho7on9jbaQow4ZJpMPAnfdeFubIslMPYJN2aGLlSAroXKjtOsrUM4b-5lY99iET3_kqjD4EKpdaw_HaCzT2nrClMPVNjvH1wgLRGmAF8X8KZGS0rYaDX9dlLOz4uxWk_tdD-8PyPpGiibpZY39qMbghoufnyvogljr3OKJV6ZMpTsI4d-Z15krBtQ"/>
+<div class="absolute bottom-1 right-1 bg-charcoal-ink/80 text-pure-cotton text-[10px] font-mono-data px-1.5 py-0.5 rounded">实拍存证</div>
+</div>
+<div class="flex-1 space-y-1">
+<div class="flex items-center gap-1.5 text-stone-slate font-mono-data text-[12px]">
+<span class="material-symbols-outlined text-[16px] text-terracotta-seal">stylus</span>
+<span>书页划线 · P142 第3段</span>
+</div>
+<p class="text-body-sm font-body-sm text-stone-slate line-clamp-2">
+                  划线重点：两周交付周期能够有效击碎拖延惯性，也是心智模型进入外界环境的极佳触媒。
+                </p>
+</div>
+</div>
+<!-- Reflection section -->
+<div class="space-y-1.5 pl-1">
+<span class="text-[11px] font-mono-data uppercase tracking-wider text-stone-slate">我的感悟</span>
+<p class="font-body-md text-body-md text-charcoal-ink leading-relaxed">
+                把正在构思的阅读小工具当作第一个作品，完成后拍视频发小红书，跑通后再拆解整个视频流和账号内容。先建立起最小交付习惯，不要把作品神圣化。
+              </p>
+</div>
+<!-- Tags & Actions -->
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-0.5 rounded-full bg-soft-mineral text-stone-slate text-[12px] font-mono-data">#两周最小作品</span>
+<span class="px-2.5 py-0.5 rounded-full bg-soft-mineral text-stone-slate text-[12px] font-mono-data">#知行闭环</span>
+</div>
+<span class="text-sage-verification font-mono-data text-[12px] flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">check_circle</span>
+<span>已生成行动项</span>
+</span>
+</div>
+</article>
+</div>
+</section>
+<!-- ========================================================================= -->
+<!-- ZONE 3: Right Sticky Cognition & Action Studio Panel (Col 8-12, ~40%)     -->
+<!-- ========================================================================= -->
+<aside class="lg:col-span-5 sticky top-20 flex flex-col space-y-6">
+<!-- 1. Upper Module — AI Cognition Visualization -->
+<section class="bg-pure-cotton rounded-xl p-5 shadow-sm space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-terracotta-seal"></div>
+<h2 class="text-body-sm font-medium text-charcoal-ink">AI 认知提炼</h2>
+</div>
+<!-- Segmented Control -->
+<div class="inline-flex rounded-lg bg-soft-mineral p-0.5 text-[12px] font-mono-data" id="cognition-view-toggle">
+<button class="px-2.5 py-1 rounded bg-pure-cotton text-charcoal-ink shadow-sm transition-all" data-target="weights" type="button">
+                认知权重
+              </button>
+<button class="px-2.5 py-1 rounded text-stone-slate hover:text-charcoal-ink transition-all" data-target="cloud" type="button">
+                高频词云
+              </button>
+</div>
+</div>
+<!-- Weights View -->
+<div class="space-y-3" id="view-weights">
+<!-- Breakdown item 1 (Active) -->
+<div class="p-3 rounded-lg bg-terracotta-mist/40 shadow-sm space-y-2 cursor-pointer transition-all hover:bg-terracotta-mist/60">
+<div class="flex items-center justify-between text-body-sm">
+<span class="font-medium text-charcoal-ink truncate pr-2">先做事拿反馈，用真实市场检验想法</span>
+<span class="font-mono-data text-terracotta-seal text-[12px] shrink-0 font-medium">42%</span>
+</div>
+<div class="w-full bg-hairline-limestone/50 h-1.5 rounded-full overflow-hidden">
+<div class="bg-terracotta-seal h-full rounded-full" style="width: 42%;"></div>
+</div>
+<div class="flex justify-between items-center text-[11px] font-mono-data text-stone-slate">
+<span>认知深度：第一性原理</span>
+<span>触发 5 次</span>
+</div>
+</div>
+<!-- Breakdown item 2 -->
+<div class="p-3 rounded-lg bg-soft-mineral/40 hover:bg-soft-mineral/70 transition-all space-y-2 cursor-pointer">
+<div class="flex items-center justify-between text-body-sm">
+<span class="text-charcoal-ink truncate pr-2">必须有看得见的作品，而非空想</span>
+<span class="font-mono-data text-stone-slate text-[12px] shrink-0">33%</span>
+</div>
+<div class="w-full bg-hairline-limestone/50 h-1.5 rounded-full overflow-hidden">
+<div class="bg-stone-slate h-full rounded-full" style="width: 33%;"></div>
+</div>
+<div class="flex justify-between items-center text-[11px] font-mono-data text-stone-slate/80">
+<span>认知深度：实践导向</span>
+<span>触发 4 次</span>
+</div>
+</div>
+<!-- Breakdown item 3 -->
+<div class="p-3 rounded-lg bg-soft-mineral/40 hover:bg-soft-mineral/70 transition-all space-y-2 cursor-pointer">
+<div class="flex items-center justify-between text-body-sm">
+<span class="text-charcoal-ink truncate pr-2">复盘数据反馈，反哺迭代认知</span>
+<span class="font-mono-data text-stone-slate text-[12px] shrink-0">25%</span>
+</div>
+<div class="w-full bg-hairline-limestone/50 h-1.5 rounded-full overflow-hidden">
+<div class="bg-stone-slate/60 h-full rounded-full" style="width: 25%;"></div>
+</div>
+<div class="flex justify-between items-center text-[11px] font-mono-data text-stone-slate/80">
+<span>认知深度：反思迭代</span>
+<span>触发 3 次</span>
+</div>
+</div>
+</div>
+<!-- Word Cloud Strip -->
+<div class="pt-2 border-t border-hairline-limestone/60">
+<span class="text-[11px] font-mono-data uppercase tracking-wider text-stone-slate/70 block mb-2">高频认知词云</span>
+<div class="flex flex-wrap gap-1.5 items-center">
+<span class="text-headline-md font-headline-md text-charcoal-ink px-2 py-0.5">作品思维</span>
+<span class="text-body-md font-body-md text-terracotta-seal font-medium bg-terracotta-mist/50 px-2 py-0.5 rounded">快速反馈</span>
+<span class="text-body-sm font-body-sm text-stone-slate px-1.5">先做事</span>
+<span class="text-body-md font-headline-md text-charcoal-ink">知行合一</span>
+<span class="text-[12px] font-mono-data text-stone-slate bg-soft-mineral px-1.5 py-0.5 rounded">小红书实验</span>
+<span class="text-body-sm font-body-sm text-terracotta-seal/90">反哺认知</span>
+<span class="text-[13px] font-body-sm text-stone-slate">适应当下</span>
+</div>
+</div>
+</section>
+<!-- 2. Lower Module — ZhiXing Action & Feedback Loop Card -->
+<section class="bg-pure-cotton rounded-xl p-5 shadow-sm space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-terracotta-seal">flaky</span>
+<h2 class="text-body-sm font-medium text-charcoal-ink">知行合一 · 行动与反哺</h2>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-terracotta-mist text-terracotta-seal font-mono-data text-[11px] font-medium">践行中</span>
+</div>
+<div class="p-2.5 rounded bg-soft-mineral/60 text-[12px] font-mono-data text-stone-slate leading-relaxed">
+<span class="text-charcoal-ink font-medium">关联认知：</span>先做事拿反馈，用真实市场检验想法
+          </div>
+<!-- 3-stage progressive vertical bands -->
+<div class="space-y-3 relative before:absolute before:left-3 before:top-4 before:bottom-4 before:w-px before:bg-hairline-limestone">
+<!-- Step 1 -->
+<div class="relative pl-7 space-y-1">
+<div class="absolute left-2 top-1.5 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-terracotta-seal ring-4 ring-pure-cotton"></div>
+<div class="text-[12px] font-mono-data text-charcoal-ink font-medium">01 我先思考 · 行动方案</div>
+<div class="bg-soft-mineral/50 p-2.5 rounded-lg text-body-sm font-body-sm text-charcoal-ink leading-relaxed">
+                做出阅读认知小工具 1.0 → 录制实操视频发小红书 → 跑通后拆解系列内容流。
+              </div>
+</div>
+<!-- Step 2 -->
+<div class="relative pl-7 space-y-1">
+<div class="absolute left-2 top-1.5 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-stone-slate ring-4 ring-pure-cotton"></div>
+<div class="text-[12px] font-mono-data text-stone-slate font-medium flex items-center justify-between">
+<span>02 AI 补盲 · 视角提示</span>
+<span class="text-[10px] font-mono-data text-terracotta-seal bg-terracotta-mist/70 px-1.5 py-0.2 rounded">深度提质</span>
+</div>
+<div class="bg-warm-alabaster p-2.5 rounded-lg text-body-sm font-body-sm text-stone-slate leading-relaxed shadow-sm">
+<span class="text-terracotta-seal font-medium">盲区提醒：</span>不必等全部功能完美再发布，可先将『原型设计与核心痛点』做成连载首集，提前收集评论区反馈校准方向。
+              </div>
+</div>
+<!-- Step 3 -->
+<div class="relative pl-7 space-y-2">
+<div class="absolute left-2 top-1.5 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-sage-verification ring-4 ring-pure-cotton"></div>
+<div class="text-[12px] font-mono-data text-sage-verification font-medium">03 实践结果 · 反哺原认知</div>
+<div class="bg-soft-mineral/30 p-2.5 rounded-lg space-y-2 shadow-sm">
+<textarea class="w-full bg-transparent border-0 text-body-sm font-body-sm text-charcoal-ink placeholder:text-stone-slate/60 focus:outline-none resize-none p-0" placeholder="记录发布后真实的播放量、收藏数，以及对认知的刷新感悟..." rows="2"></textarea>
+<div class="pt-1 flex items-center justify-between border-t border-hairline-limestone/50">
+<span class="text-[11px] font-mono-data text-stone-slate/70">验证指标: 数据量化</span>
+<button class="px-3 py-1 rounded bg-sage-verification text-pure-cotton text-[12px] font-mono-data shadow-sm hover:opacity-95 transition-all active:translate-y-[1px] flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">done_all</span>
+<span>记录反馈并升级认知</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Iteration metric footer -->
+<div class="pt-2 flex items-center justify-between border-t border-hairline-limestone/60 text-[11px] font-mono-data text-stone-slate">
+<span>知行闭环周期: 14 天</span>
+<span class="text-sage-verification flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-sage-verification animate-pulse"></span>
+              当前进展 60%
+            </span>
+</div>
+</section>
+</aside>
+</div>
+</div>
+</div>
+<script>
+  // Simple toggle micro-interaction for AI Cognition visualizer
+  const toggleContainer = document.getElementById('cognition-view-toggle');
+  if (toggleContainer) {
+    const buttons = toggleContainer.querySelectorAll('button');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => {
+          b.classList.remove('bg-pure-cotton', 'text-charcoal-ink', 'shadow-sm');
+          b.classList.add('text-stone-slate');
+        });
+        btn.classList.add('bg-pure-cotton', 'text-charcoal-ink', 'shadow-sm');
+        btn.classList.remove('text-stone-slate');
+      });
+    });
+  }
+</script></main></div></body></html>

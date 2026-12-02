@@ -1,0 +1,41 @@
+{
+  "project": "知行书房 · ZhiXing Reading",
+  "updatedAt": "2026-12-03",
+  "nodes": [
+    {
+      "id": "discovery",
+      "title": "需求定位与知行合一闭环对齐",
+      "status": "done",
+      "files": ["README.md"],
+      "updatedAt": "2026-12-03"
+    },
+    {
+      "id": "ui-exploration",
+      "title": "UI 审美探索与参考图定稿（单屏聚焦减法架构）",
+      "status": "pending",
+      "files": [".stitch/DESIGN.md", ".stitch/metadata.json"],
+      "updatedAt": "2026-12-03"
+    },
+    {
+      "id": "io-spec",
+      "title": "输入输出数据结构与 AI 双模式（API + 零 Key 桥接）规格",
+      "status": "pending",
+      "files": [],
+      "updatedAt": "2026-12-03"
+    },
+    {
+      "id": "mvp-dev",
+      "title": "MVP Web 应用开发（笔记流 / 权重词云 / 知行反哺卡）",
+      "status": "pending",
+      "files": [],
+      "updatedAt": "2026-12-03"
+    },
+    {
+      "id": "launch-feedback",
+      "title": "小红书作品发布与市场反馈反哺",
+      "status": "idea",
+      "files": [],
+      "updatedAt": "2026-12-03"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "projectId": "15432655929874229434",
+  "title": "ZhiXing Studio - Reading Cognition & Action Workbench",
+  "designSystem": {
+    "assetId": "1f88107cfcc540aa832d07cb4dcb5b2d",
+    "name": "assets/1f88107cfcc540aa832d07cb4dcb5b2d",
+    "source": ".stitch/DESIGN.md"
+  },
+  "screens": [
+    {
+      "id": "cfe33b52b19f4d689ba98d52f7d763d1",
+      "slug": "01_primary_zhixing_terracotta",
+      "title": "知行书房 · 阅读认知与行动工作台（主版 · 暖石宣白与朱印陶红）",
+      "deviceType": "DESKTOP",
+      "files": {
+        "screenshot": ".stitch/designs/01_primary_zhixing_terracotta.png",
+        "html": ".stitch/designs/01_primary_zhixing_terracotta.html"
+      }
+    },
+    {
+      "id": "8a1ba3a6e01e4db7a402bdf4a15d6e51",
+      "slug": "02_variant_architectural_minimal",
+      "title": "知行书房 · 建筑极简版（冷石与板岩钴蓝）",
+      "deviceType": "DESKTOP",
+      "files": {
+        "screenshot": ".stitch/designs/02_variant_architectural_minimal.png",
+        "html": ".stitch/designs/02_variant_architectural_minimal.html"
+      }
+    },
+    {
+      "id": "eec56fc303cd4995a28dd1570ece11de",
+      "slug": "03_variant_magazine_spread",
+      "title": "知行书房 · 杂志跨页版（大画幅认知引力与开放画卷）",
+      "deviceType": "DESKTOP",
+      "files": {
+        "screenshot": ".stitch/designs/03_variant_magazine_spread.png",
+        "html": ".stitch/designs/03_variant_magazine_spread.html"
+      }
+    },
+    {
+      "id": "f375bdad276746308f3f849452093a2e",
+      "slug": "04_variant_nocturnal_observatory",
+      "title": "知行书房 · 夜间观察站（深炭与柔和琥珀金）",
+      "deviceType": "DESKTOP",
+      "files": {
+        "screenshot": ".stitch/designs/04_variant_nocturnal_observatory.png",
+        "html": ".stitch/designs/04_variant_nocturnal_observatory.html"
+      }
+    }
+  ]
+}
