@@ -104,6 +104,7 @@ export interface BackupBundle {
   notes: ReadingNote[];
   snapshots: CognitionSnapshot[];
   actions: ActionCard[];
+  deletedIds?: Record<string, string>;
 }
 
 export type ThemeStyle = 'paper' | 'craft' | 'jade';
@@ -119,9 +120,19 @@ export interface AiSettings {
   model: string;
 }
 
+export interface GistSyncSettings {
+  token: string;
+  gistId: string;
+  autoSync: boolean;
+  lastSyncedAt?: string;
+}
+
+export type SyncStatus = 'idle' | 'syncing' | 'synced' | 'error';
+
 export interface AppPreferences {
   themeStyle: ThemeStyle;
   themeMode: ThemeMode;
   activeBookId?: string;
   ai: AiSettings;
+  sync: GistSyncSettings;
 }

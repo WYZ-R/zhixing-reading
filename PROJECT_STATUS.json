@@ -41,6 +41,18 @@
       "updatedAt": "2026-12-03"
     },
     {
+      "id": "cloud-sync",
+      "title": "v1.1 GitHub 私有 Gist 多端双向自动同步（手机 ↔ 电脑）",
+      "status": "done",
+      "files": [
+        "src/sync/gistSync.ts",
+        "src/components/SettingsModal.tsx",
+        "src/components/TopBar.tsx",
+        "src/App.tsx"
+      ],
+      "updatedAt": "2026-12-03"
+    },
+    {
       "id": "launch-feedback",
       "title": "小红书作品发布与市场反馈反哺",
       "status": "pending",

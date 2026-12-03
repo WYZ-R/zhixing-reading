@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { BookPlus } from 'lucide-react';
 import type {
   ActionCard,
@@ -6,7 +6,9 @@ import type {
   Book,
   CognitionCluster,
   CognitionSnapshot,
+  GistSyncSettings,
   ReadingNote,
+  SyncStatus,
   ViewTab
 } from './types/schema';
 import {
@@ -15,12 +17,16 @@ import {
   exportBookToMarkdown,
   generateId,
   loadPreferences,
+  loadTombstones,
   loadWorkspace,
+  recordDeletions,
   replaceAllData,
   savePreferences,
+  saveTombstones,
   validateBackupBundle,
   type WorkspaceState
 } from './storage/db';
+import { syncWithPrivateGist } from './sync/gistSync';
 import { buildCritiqueActionPrompt, buildExtractCognitionPrompt } from './ai/prompts';
 import { parseCognitionResponse, parseCritiqueResponse } from './ai/parser';
 import { TopBar } from './components/TopBar';
@@ -50,21 +56,99 @@ export const App: React.FC = () => {
   const [activeBookId, setActiveBookId] = useState<string | null>(prefs.activeBookId || null);
   const [activeActionId, setActiveActionId] = useState<string | null>(null);
 
+  const [syncStatus, setSyncStatus] = useState<SyncStatus>('idle');
+  const [syncError, setSyncError] = useState<string | null>(null);
+  const [mutationTick, setMutationTick] = useState(0);
+
   const [showBookModal, setShowBookModal] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
   const [aiModal, setAiModal] = useState<AiModalState>(null);
   const [sharePayload, setSharePayload] = useState<ShareCardPayload | null>(null);
   const [toast, setToast] = useState<string | null>(null);
 
-  const showToast = (msg: string) => {
+  const workspaceRef = useRef(workspace);
+  workspaceRef.current = workspace;
+  const prefsRef = useRef(prefs);
+  prefsRef.current = prefs;
+  const syncInFlightRef = useRef(false);
+  const initialSyncDoneRef = useRef(false);
+
+  const showToast = useCallback((msg: string) => {
     setToast(msg);
-  };
+  }, []);
 
   useEffect(() => {
     if (!toast) return;
-    const t = setTimeout(() => setToast(null), 2600);
+    const t = setTimeout(() => setToast(null), 2800);
     return () => clearTimeout(t);
   }, [toast]);
+
+  const updatePrefs = useCallback((next: AppPreferences) => {
+    setPrefs(next);
+    savePreferences(next);
+  }, []);
+
+  const markMutated = useCallback(() => {
+    setMutationTick((t) => t + 1);
+  }, []);
+
+  // Core Private Gist bidirectional sync
+  const runSync = useCallback(
+    async (overrideSync?: GistSyncSettings, silent = false) => {
+      const currentPrefs = prefsRef.current;
+      const syncConfig = overrideSync || currentPrefs.sync;
+      if (!syncConfig.token.trim()) return;
+      if (syncInFlightRef.current) return;
+
+      syncInFlightRef.current = true;
+      setSyncStatus('syncing');
+      setSyncError(null);
+
+      try {
+        const result = await syncWithPrivateGist(
+          syncConfig,
+          workspaceRef.current,
+          loadTombstones()
+        );
+        await replaceAllData(result.mergedState);
+        saveTombstones(result.mergedTombstones);
+        setWorkspace(result.mergedState);
+        setActiveBookId((prev) => {
+          if (prev && result.mergedState.books.some((b) => b.id === prev)) return prev;
+          return result.mergedState.books[0]?.id || null;
+        });
+
+        const nextPrefs: AppPreferences = {
+          ...prefsRef.current,
+          sync: {
+            ...syncConfig,
+            gistId: result.gistId,
+            lastSyncedAt: result.syncedAt
+          }
+        };
+        updatePrefs(nextPrefs);
+        setSyncStatus('synced');
+
+        if (!silent) {
+          showToast(
+            result.createdNewGist
+              ? '已创建私有 Gist 并完成首次云同步'
+              : `云同步完成（${result.mergedState.books.length} 本书 · ${result.mergedState.notes.length} 条笔记）`
+          );
+        }
+      } catch (e) {
+        const msg = (e as Error).message || '同步失败';
+        setSyncStatus('error');
+        setSyncError(msg);
+        if (!silent) {
+          showToast(`同步失败：${msg}`);
+        }
+      } finally {
+        syncInFlightRef.current = false;
+      }
+    },
+    [showToast, updatePrefs]
+  );
 
   // Initial load from IndexedDB
   useEffect(() => {
@@ -79,11 +163,24 @@ export const App: React.FC = () => {
       .finally(() => setLoaded(true));
   }, []);
 
-  // Persist preferences
-  const updatePrefs = (next: AppPreferences) => {
-    setPrefs(next);
-    savePreferences(next);
-  };
+  // Auto-sync once on launch if configured
+  useEffect(() => {
+    if (!loaded || initialSyncDoneRef.current) return;
+    initialSyncDoneRef.current = true;
+    if (prefs.sync.token.trim() && prefs.sync.autoSync) {
+      void runSync(undefined, true);
+    }
+  }, [loaded, prefs.sync.token, prefs.sync.autoSync, runSync]);
+
+  // Debounced auto-sync 2.5s after local edits
+  useEffect(() => {
+    if (mutationTick === 0) return;
+    if (!prefs.sync.token.trim() || !prefs.sync.autoSync) return;
+    const timer = setTimeout(() => {
+      void runSync(undefined, true);
+    }, 2500);
+    return () => clearTimeout(timer);
+  }, [mutationTick, prefs.sync.token, prefs.sync.autoSync, runSync]);
 
   const activeBook = useMemo(
     () => workspace.books.find((b) => b.id === activeBookId) || workspace.books[0],
@@ -137,10 +234,18 @@ export const App: React.FC = () => {
     setWorkspace((prev) => ({ ...prev, books: [book, ...prev.books] }));
     handleSelectBook(book.id);
     setActiveView('notes');
+    markMutated();
     showToast(`已新建《${book.title}》`);
   };
 
   const handleDeleteBook = async (bookId: string) => {
+    const relatedIds = [
+      bookId,
+      ...workspace.notes.filter((n) => n.bookId === bookId).map((n) => n.id),
+      ...workspace.snapshots.filter((s) => s.bookId === bookId).map((s) => s.id),
+      ...workspace.actions.filter((a) => a.bookId === bookId).map((a) => a.id)
+    ];
+    recordDeletions(relatedIds);
     await dbApi.deleteBookCascade(bookId, workspace);
     setWorkspace((prev) => {
       const nextBooks = prev.books.filter((b) => b.id !== bookId);
@@ -156,6 +261,7 @@ export const App: React.FC = () => {
         actions: prev.actions.filter((a) => a.bookId !== bookId)
       };
     });
+    markMutated();
     showToast('已删除书籍及其关联记录');
   };
 
@@ -168,14 +274,17 @@ export const App: React.FC = () => {
         : [note, ...prev.notes];
       return { ...prev, notes: nextNotes };
     });
+    markMutated();
   };
 
   const handleDeleteNote = async (noteId: string) => {
+    recordDeletions([noteId]);
     await dbApi.deleteNote(noteId);
     setWorkspace((prev) => ({
       ...prev,
       notes: prev.notes.filter((n) => n.id !== noteId)
     }));
+    markMutated();
     showToast('已删除该条笔记');
   };
 
@@ -212,6 +321,7 @@ export const App: React.FC = () => {
       snapshots: [snapshot, ...prev.snapshots]
     }));
     setActiveView('cognition');
+    markMutated();
     showToast(`已生成 v${nextVersion} 认知图谱与高频词云`);
   };
 
@@ -241,7 +351,6 @@ export const App: React.FC = () => {
 
     await dbApi.saveAction(newAction);
 
-    // Mark cluster as practicing if it was unacted
     let updatedSnapshots = workspace.snapshots;
     if (latestSnapshot && cluster.stage === 'unacted') {
       const updatedSnap: CognitionSnapshot = {
@@ -263,6 +372,7 @@ export const App: React.FC = () => {
     }));
     setActiveActionId(newAction.id);
     setActiveView('action');
+    markMutated();
     showToast('已创建知行行动卡，先写下你自己的方案吧');
   };
 
@@ -272,15 +382,18 @@ export const App: React.FC = () => {
       ...prev,
       actions: prev.actions.map((a) => (a.id === action.id ? action : a))
     }));
+    markMutated();
   };
 
   const handleDeleteAction = async (id: string) => {
+    recordDeletions([id]);
     await dbApi.deleteAction(id);
     setWorkspace((prev) => ({
       ...prev,
       actions: prev.actions.filter((a) => a.id !== id)
     }));
     setActiveActionId(null);
+    markMutated();
     showToast('已删除行动卡');
   };
 
@@ -336,7 +449,6 @@ export const App: React.FC = () => {
     };
     await dbApi.saveAction(updatedAction);
 
-    // Upgrade linked cognition cluster to verified & bump evolutionLevel
     let nextSnapshots = workspace.snapshots;
     if (latestSnapshot) {
       const targetExists = latestSnapshot.clusters.some((c) => c.id === action.cognitionId);
@@ -366,6 +478,7 @@ export const App: React.FC = () => {
       actions: prev.actions.map((a) => (a.id === updatedAction.id ? updatedAction : a)),
       snapshots: nextSnapshots
     }));
+    markMutated();
     showToast('已记录实践反馈，原认知已升级为「实践已验证」');
   };
 
@@ -381,7 +494,10 @@ export const App: React.FC = () => {
   };
 
   const handleExportJson = () => {
-    const bundle = createBackupBundle(workspace);
+    const bundle = {
+      ...createBackupBundle(workspace),
+      deletedIds: loadTombstones()
+    };
     const date = new Date().toISOString().slice(0, 10);
     downloadFile(
       `zhixing-reading-backup-${date}.json`,
@@ -402,10 +518,12 @@ export const App: React.FC = () => {
         actions: bundle.actions
       };
       await replaceAllData(nextState);
+      if (bundle.deletedIds) saveTombstones(bundle.deletedIds);
       setWorkspace(nextState);
       const firstId = nextState.books[0]?.id || null;
       setActiveBookId(firstId);
       updatePrefs({ ...prefs, activeBookId: firstId || undefined });
+      markMutated();
       showToast(`成功恢复 ${bundle.books.length} 本书、${bundle.notes.length} 条笔记`);
       setShowSettings(false);
     } catch (e) {
@@ -421,6 +539,7 @@ export const App: React.FC = () => {
   };
 
   const handleResetDemo = async () => {
+    saveTombstones({});
     const ws = await dbApi.resetToDemo();
     setWorkspace(ws);
     const firstId = ws.books[0]?.id || null;
@@ -430,10 +549,18 @@ export const App: React.FC = () => {
   };
 
   const handleClearAll = async () => {
+    const allIds = [
+      ...workspace.books.map((b) => b.id),
+      ...workspace.notes.map((n) => n.id),
+      ...workspace.snapshots.map((s) => s.id),
+      ...workspace.actions.map((a) => a.id)
+    ];
+    recordDeletions(allIds);
     const ws = await dbApi.clearAll();
     setWorkspace(ws);
     setActiveBookId(null);
     updatePrefs({ ...prefs, activeBookId: undefined });
+    markMutated();
     showToast('已清空本地全部数据');
   };
 
@@ -472,6 +599,10 @@ export const App: React.FC = () => {
           noteCountByBook={noteCountByBook}
           activeView={activeView}
           themeMode={prefs.themeMode}
+          syncConfigured={Boolean(prefs.sync.token.trim())}
+          syncStatus={syncStatus}
+          lastSyncedAt={prefs.sync.lastSyncedAt}
+          onSyncNow={() => void runSync(undefined, false)}
           onSelectBook={handleSelectBook}
           onOpenNewBook={() => setShowBookModal(true)}
           onDeleteBook={handleDeleteBook}
@@ -568,10 +699,13 @@ export const App: React.FC = () => {
         <SettingsModal
           prefs={prefs}
           activeBookTitle={activeBook?.title}
+          syncStatus={syncStatus}
+          syncError={syncError}
           onUpdatePrefs={(next) => {
             updatePrefs(next);
             showToast('设置已保存');
           }}
+          onTriggerSync={(overrideSync) => runSync(overrideSync, false)}
           onExportJson={handleExportJson}
           onImportJson={handleImportJson}
           onExportMarkdown={handleExportMarkdown}

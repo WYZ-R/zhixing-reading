@@ -1,6 +1,18 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { BookOpen, ChevronDown, Moon, Plus, Settings, Sun, Trash2 } from 'lucide-react';
-import type { Book, ThemeMode, ViewTab } from '../types/schema';
+import {
+  AlertCircle,
+  BookOpen,
+  ChevronDown,
+  Cloud,
+  CloudOff,
+  Moon,
+  Plus,
+  RefreshCw,
+  Settings,
+  Sun,
+  Trash2
+} from 'lucide-react';
+import type { Book, SyncStatus, ThemeMode, ViewTab } from '../types/schema';
 
 interface TopBarProps {
   books: Book[];
@@ -8,6 +20,10 @@ interface TopBarProps {
   noteCountByBook: Record<string, number>;
   activeView: ViewTab;
   themeMode: ThemeMode;
+  syncConfigured: boolean;
+  syncStatus: SyncStatus;
+  lastSyncedAt?: string;
+  onSyncNow: () => void;
   onSelectBook: (bookId: string) => void;
   onOpenNewBook: () => void;
   onDeleteBook: (bookId: string) => void;
@@ -22,6 +38,10 @@ export const TopBar: React.FC<TopBarProps> = ({
   noteCountByBook,
   activeView,
   themeMode,
+  syncConfigured,
+  syncStatus,
+  lastSyncedAt,
+  onSyncNow,
   onSelectBook,
   onOpenNewBook,
   onDeleteBook,
@@ -41,6 +61,16 @@ export const TopBar: React.FC<TopBarProps> = ({
     document.addEventListener('mousedown', onDocClick);
     return () => document.removeEventListener('mousedown', onDocClick);
   }, []);
+
+  const syncTitle = !syncConfigured
+    ? '点击配置 GitHub 私有 Gist 多端同步'
+    : syncStatus === 'syncing'
+      ? '正在与私有 Gist 双向同步…'
+      : syncStatus === 'error'
+        ? '同步失败，点击重试或在设置中检查 Token'
+        : lastSyncedAt
+          ? `已同步（${new Date(lastSyncedAt).toLocaleTimeString('zh-CN')}），点击立即同步`
+          : '点击立即双向同步';
 
   return (
     <div className="topbar-wrap">
@@ -190,8 +220,35 @@ export const TopBar: React.FC<TopBarProps> = ({
           </button>
         </nav>
 
-        {/* Right: Mode + Settings */}
+        {/* Right: Sync + Mode + Settings */}
         <div className="topbar-actions">
+          <button
+            type="button"
+            className="icon-btn"
+            onClick={syncConfigured ? onSyncNow : onOpenSettings}
+            title={syncTitle}
+            aria-label="多端云同步"
+            style={{
+              position: 'relative',
+              color:
+                syncStatus === 'error'
+                  ? 'var(--danger)'
+                  : syncStatus === 'synced'
+                    ? 'var(--success)'
+                    : undefined
+            }}
+          >
+            {syncStatus === 'syncing' ? (
+              <RefreshCw size={16} className="spin" />
+            ) : syncStatus === 'error' ? (
+              <AlertCircle size={17} />
+            ) : syncConfigured ? (
+              <Cloud size={17} />
+            ) : (
+              <CloudOff size={16} style={{ opacity: 0.6 }} />
+            )}
+          </button>
+
           <button
             type="button"
             className="icon-btn"
@@ -205,7 +262,7 @@ export const TopBar: React.FC<TopBarProps> = ({
             type="button"
             className="icon-btn"
             onClick={onOpenSettings}
-            title="AI 引擎、主题皮肤与本地备份设置"
+            title="云同步、AI 引擎、主题皮肤与本地备份"
             aria-label="打开设置"
           >
             <Settings size={17} />

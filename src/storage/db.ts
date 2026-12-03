@@ -12,6 +12,7 @@ const DB_NAME = 'zhixing_reading_db';
 const DB_VERSION = 1;
 const PREFS_KEY = 'zhixing_reading_prefs_v1';
 const SEED_FLAG_KEY = 'zhixing_reading_seeded_v1';
+const TOMBSTONES_KEY = 'zhixing_reading_tombstones_v1';
 
 const STORES = ['books', 'notes', 'snapshots', 'actions'] as const;
 type StoreName = (typeof STORES)[number];
@@ -179,7 +180,11 @@ export function validateBackupBundle(raw: unknown): BackupBundle {
     books: obj.books as Book[],
     notes: obj.notes as ReadingNote[],
     snapshots: Array.isArray(obj.snapshots) ? (obj.snapshots as CognitionSnapshot[]) : [],
-    actions: Array.isArray(obj.actions) ? (obj.actions as ActionCard[]) : []
+    actions: Array.isArray(obj.actions) ? (obj.actions as ActionCard[]) : [],
+    deletedIds:
+      obj.deletedIds && typeof obj.deletedIds === 'object'
+        ? (obj.deletedIds as Record<string, string>)
+        : undefined
   };
 }
 
@@ -263,6 +268,11 @@ export const DEFAULT_PREFS: AppPreferences = {
     apiKey: '',
     baseUrl: 'https://api.deepseek.com/v1',
     model: 'deepseek-chat'
+  },
+  sync: {
+    token: '',
+    gistId: '',
+    autoSync: true
   }
 };
 
@@ -274,7 +284,8 @@ export function loadPreferences(): AppPreferences {
     return {
       ...DEFAULT_PREFS,
       ...parsed,
-      ai: { ...DEFAULT_PREFS.ai, ...(parsed.ai || {}) }
+      ai: { ...DEFAULT_PREFS.ai, ...(parsed.ai || {}) },
+      sync: { ...DEFAULT_PREFS.sync, ...(parsed.sync || {}) }
     };
   } catch {
     return DEFAULT_PREFS;
@@ -283,6 +294,31 @@ export function loadPreferences(): AppPreferences {
 
 export function savePreferences(prefs: AppPreferences): void {
   localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
+}
+
+export function loadTombstones(): Record<string, string> {
+  try {
+    const raw = localStorage.getItem(TOMBSTONES_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? (parsed as Record<string, string>) : {};
+  } catch {
+    return {};
+  }
+}
+
+export function saveTombstones(map: Record<string, string>): void {
+  localStorage.setItem(TOMBSTONES_KEY, JSON.stringify(map));
+}
+
+export function recordDeletions(ids: string[]): Record<string, string> {
+  const map = loadTombstones();
+  const now = new Date().toISOString();
+  ids.forEach((id) => {
+    map[id] = now;
+  });
+  saveTombstones(map);
+  return map;
 }
 
 export function compressImageFile(file: File, maxWidth = 1280, quality = 0.78): Promise<string> {

@@ -1,11 +1,31 @@
 import React, { useRef, useState } from 'react';
-import { Download, FileText, RotateCcw, Trash2, Upload, X } from 'lucide-react';
-import type { AiProvider, AppPreferences, ThemeMode, ThemeStyle } from '../types/schema';
+import {
+  Cloud,
+  Download,
+  ExternalLink,
+  FileText,
+  RefreshCw,
+  RotateCcw,
+  Trash2,
+  Upload,
+  X
+} from 'lucide-react';
+import type {
+  AiProvider,
+  AppPreferences,
+  GistSyncSettings,
+  SyncStatus,
+  ThemeMode,
+  ThemeStyle
+} from '../types/schema';
 
 interface SettingsModalProps {
   prefs: AppPreferences;
   activeBookTitle?: string;
+  syncStatus: SyncStatus;
+  syncError: string | null;
   onUpdatePrefs: (next: AppPreferences) => void;
+  onTriggerSync: (overrideSync?: GistSyncSettings) => Promise<void>;
   onExportJson: () => void;
   onImportJson: (file: File) => void;
   onExportMarkdown: () => void;
@@ -20,10 +40,16 @@ const STYLE_OPTIONS: { id: ThemeStyle; name: string; swatch: string; desc: strin
   { id: 'jade', name: '幽兰清墨', swatch: '#0F766E', desc: '雾松青白 · 现代禅意感' }
 ];
 
+const CREATE_TOKEN_URL =
+  'https://github.com/settings/tokens/new?scopes=gist&description=ZhiXing-Reading-Sync';
+
 export const SettingsModal: React.FC<SettingsModalProps> = ({
   prefs,
   activeBookTitle,
+  syncStatus,
+  syncError,
   onUpdatePrefs,
+  onTriggerSync,
   onExportJson,
   onImportJson,
   onExportMarkdown,
@@ -31,11 +57,30 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   onClearAll,
   onClose
 }) => {
+  // Sync local form state
+  const [gistToken, setGistToken] = useState(prefs.sync.token);
+  const [gistId, setGistId] = useState(prefs.sync.gistId);
+  const [autoSync, setAutoSync] = useState(prefs.sync.autoSync);
+
+  // AI local form state
   const [provider, setProvider] = useState<AiProvider>(prefs.ai.provider);
   const [apiKey, setApiKey] = useState(prefs.ai.apiKey);
   const [baseUrl, setBaseUrl] = useState(prefs.ai.baseUrl);
   const [model, setModel] = useState(prefs.ai.model);
   const fileRef = useRef<HTMLInputElement>(null);
+
+  const handleSaveAndSync = async () => {
+    const nextSync: GistSyncSettings = {
+      ...prefs.sync,
+      token: gistToken.trim(),
+      gistId: gistId.trim(),
+      autoSync
+    };
+    onUpdatePrefs({ ...prefs, sync: nextSync });
+    if (nextSync.token) {
+      await onTriggerSync(nextSync);
+    }
+  };
 
   const handleSaveAi = () => {
     onUpdatePrefs({
@@ -64,14 +109,146 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
     <div className="modal-backdrop" onClick={onClose}>
       <div className="modal-panel stack-lg" onClick={(e) => e.stopPropagation()}>
         <div className="row-between">
-          <h2 style={{ margin: 0, fontSize: 18, fontWeight: 600 }}>设置 · 皮肤 / AI / 数据备份</h2>
+          <h2 style={{ margin: 0, fontSize: 18, fontWeight: 600 }}>
+            设置 · 多端同步 / 皮肤 / AI / 备份
+          </h2>
           <button type="button" className="icon-btn" onClick={onClose} aria-label="关闭">
             <X size={18} />
           </button>
         </div>
 
-        {/* 1. Theme Skin & Light/Dark */}
-        <div className="stack-sm">
+        {/* 1. GitHub Private Gist Sync */}
+        <div
+          className="stack-sm"
+          style={{
+            padding: 16,
+            borderRadius: 16,
+            background: 'var(--bg-surface-soft)',
+            border: '1px solid var(--border-hairline)'
+          }}
+        >
+          <div className="row-between">
+            <div className="row-wrap">
+              <Cloud size={16} style={{ color: 'var(--accent)' }} />
+              <strong style={{ fontSize: 14.5 }}>GitHub 私有 Gist 多端同步（手机 ↔ 电脑）</strong>
+            </div>
+            <a
+              href={CREATE_TOKEN_URL}
+              target="_blank"
+              rel="noreferrer"
+              style={{
+                fontSize: 12,
+                color: 'var(--accent)',
+                textDecoration: 'none',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 4,
+                fontWeight: 500
+              }}
+            >
+              一键生成 Token
+              <ExternalLink size={12} />
+            </a>
+          </div>
+
+          <p style={{ margin: 0, fontSize: 12.5, lineHeight: 1.6, color: 'var(--ink-secondary)' }}>
+            只需勾选 <code>gist</code> 权限。首次同步会自动创建<strong>仅你自己可见的私有 Gist</strong>；
+            在手机上粘贴<strong>同一个 Token</strong> 留空 Gist ID 即可自动发现并拉取全部书籍与笔记。
+          </p>
+
+          <div>
+            <label className="field-label" htmlFor="gist-token">
+              GitHub Personal Access Token（仅存本地浏览器）
+            </label>
+            <input
+              id="gist-token"
+              type="password"
+              className="text-input mono"
+              style={{ background: 'var(--bg-surface)' }}
+              placeholder="ghp_... 或 github_pat_..."
+              value={gistToken}
+              onChange={(e) => setGistToken(e.target.value)}
+            />
+          </div>
+
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+              gap: 10,
+              alignItems: 'end'
+            }}
+          >
+            <div>
+              <label className="field-label" htmlFor="gist-id">
+                私有 Gist ID（留空自动查找或创建）
+              </label>
+              <input
+                id="gist-id"
+                className="text-input mono"
+                style={{ background: 'var(--bg-surface)' }}
+                placeholder="自动填入，无需手填"
+                value={gistId || prefs.sync.gistId}
+                onChange={(e) => setGistId(e.target.value)}
+              />
+            </div>
+
+            <label
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 8,
+                fontSize: 13,
+                padding: '10px 4px',
+                cursor: 'pointer'
+              }}
+            >
+              <input
+                type="checkbox"
+                checked={autoSync}
+                onChange={(e) => setAutoSync(e.target.checked)}
+              />
+              改动后自动后台双向同步
+            </label>
+          </div>
+
+          {syncError && (
+            <div
+              style={{
+                padding: '8px 12px',
+                borderRadius: 10,
+                background: 'var(--danger-soft)',
+                color: 'var(--danger)',
+                fontSize: 12.5
+              }}
+            >
+              {syncError}
+            </div>
+          )}
+
+          <div className="row-between" style={{ marginTop: 4 }}>
+            <span className="mono" style={{ fontSize: 11.5, color: 'var(--ink-muted)' }}>
+              {prefs.sync.lastSyncedAt
+                ? `上次同步：${new Date(prefs.sync.lastSyncedAt).toLocaleString('zh-CN')}`
+                : '尚未同步'}
+            </span>
+            <button
+              type="button"
+              className="btn btn-primary btn-sm"
+              disabled={syncStatus === 'syncing' || !gistToken.trim()}
+              onClick={handleSaveAndSync}
+            >
+              <RefreshCw size={14} className={syncStatus === 'syncing' ? 'spin' : undefined} />
+              {syncStatus === 'syncing' ? '同步中…' : '保存并立即同步'}
+            </button>
+          </div>
+        </div>
+
+        {/* 2. Theme Skin & Light/Dark */}
+        <div
+          className="stack-sm"
+          style={{ paddingTop: 14, borderTop: '1px solid var(--border-hairline)' }}
+        >
           <div className="row-between">
             <span className="field-label" style={{ marginBottom: 0 }}>
               界面主题（逻辑与皮肤解耦，随时可换）
@@ -132,10 +309,10 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           </div>
         </div>
 
-        {/* 2. AI Direct API Config */}
+        {/* 3. AI Direct API Config */}
         <div
           className="stack-sm"
-          style={{ paddingTop: 16, borderTop: '1px solid var(--border-hairline)' }}
+          style={{ paddingTop: 14, borderTop: '1px solid var(--border-hairline)' }}
         >
           <span className="field-label" style={{ marginBottom: 0 }}>
             AI 直连引擎配置（可选，密钥仅存在本地浏览器；不填也可直接用零 Key 模式）
@@ -214,13 +391,13 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           </div>
         </div>
 
-        {/* 3. Local Backup & Export */}
+        {/* 4. Local Backup & Export */}
         <div
           className="stack-sm"
-          style={{ paddingTop: 16, borderTop: '1px solid var(--border-hairline)' }}
+          style={{ paddingTop: 14, borderTop: '1px solid var(--border-hairline)' }}
         >
           <span className="field-label" style={{ marginBottom: 0 }}>
-            本地数据与备份（IndexedDB 离线优先存储）
+            本地文件导出与恢复
           </span>
           <div className="row-wrap">
             <button type="button" className="btn btn-soft btn-sm" onClick={onExportJson}>

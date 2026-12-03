@@ -149,8 +149,13 @@ export interface FeedbackEntry {
     notes: ReadingNote[];
     snapshots: CognitionSnapshot[];
     actions: ActionCard[];
+    deletedIds?: Record<string, string>; // 删除墓碑，用于跨端双向合并
   }
   ```
+- **GitHub 私有 Gist 多端双向同步（v1.1）**：
+  - 使用仅含 `gist` 权限的 GitHub Personal Access Token（仅存本地浏览器 `localStorage`）。
+  - 首次同步自动在用户账号下创建私有（`public: false`）Gist，文件名为 `zhixing-reading-sync.json`。
+  - 第二台设备只需填入同一个 Token、留空 Gist ID 即可自动发现并拉取；采用基于 `updatedAt` 的 LWW 合并 + `deletedIds` 墓碑同步，支持超长文件 `truncated/raw_url` 完整拉取，避免离线多端编辑互相覆盖。
 - **单书导出**：支持一键导出整本书的 Markdown 复盘文档（包含原文摘录、核心认知权重、行动方案与反馈记录），以及 3:4 小红书认知分享卡片 PNG/截图视图。
 
 ---
