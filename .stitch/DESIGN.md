@@ -1,53 +1,23 @@
-# Design System: ZhiXing Studio (知行书房 · 阅读认知与行动工作台)
+# Design System v1: 知行书房 · ZhiXing Reading（单屏聚焦解耦架构）
 
-## 1. Visual Theme & Atmosphere
-An editorial-grade personal reading cognition and action workbench inspired by Wang Yangming's philosophy of "Unity of Knowledge and Action" (知行合一). The visual atmosphere blends the quiet tactility of a contemporary architecture monograph with the precision of a modern knowledge studio — airy yet focused (Density 5/10), asymmetrically composed (Variance 7/10), with calm spring-physics micro-interactions (Motion 5/10). Surfaces feel like fine uncoated cotton paper and warm mineral stone rather than generic software chrome, creating an unmistakable aesthetic that rewards deep reading and photographs effortlessly for editorial sharing.
+> 本设计规范为 1.0 MVP 的**先用起来版（Skin-Decoupled Architecture）**。所有视觉风格通过 CSS Custom Properties 主题令牌驱动，与业务组件彻底解耦，后续可零成本迭代视觉皮肤而不影响任何功能与数据。
 
-## 2. Color Palette & Roles
-Strictly calibrated warm-stone neutral architecture with a single restrained signature accent (saturation below 65%, zero neon, zero pure black):
+## 1. 界面架构原则（一屏只做一件事）
+- **无常驻侧边栏**：顶部采用轻量化单行聚焦栏（书名下拉切换器 + 三段式视图切换胶囊 + 主题/设置入口）。
+- **三个独立聚焦视图**：
+  1. **记 · 摘录感悟**：居中单列阅读与速记流（`max-w-[680px]`），低摩擦记录「原文 + 当下感悟 + 书页插图」。
+  2. **聚 · 认知透视**：聚焦呈现 AI 聚类后的「核心认知引力星图 / 权重排行」与「高频词云」，支持一键生成 3:4 小红书认知分享卡片。
+  3. **行 · 知行行动**：单卡沉浸三步法（`01 我先思考` → `02 AI 补盲` → `03 现实反馈反哺认知`）。
+- **全端自适应**：桌面端宽松留白居中；移动端（`< 768px`）自然折叠为单列手势友好布局。
 
-- **Warm Alabaster Canvas** (`#F7F5F0`) — Primary application background surface
-- **Pure Cotton Surface** (`#FCFBF8`) — Elevated reading workspace and active cards
-- **Soft Mineral Wash** (`#EFECE4`) — Secondary sidebar surface, quoted excerpt wells, and subtle input fills
-- **Charcoal Ink** (`#1A1918`) — Primary display titles, body prose, and high-contrast ink elements (replaces pure black)
-- **Stone Slate** (`#6E6A63`) — Secondary metadata, timestamps, book chapters, and helper captions
-- **Hairline Limestone** (`#E2DDD2`) — 1px structural dividers, subtle card outlines, and axis rules
-- **Terracotta Seal** (`#B44C3B`) — Single signature accent inspired by traditional vermilion seal ink; reserved exclusively for primary CTAs, active cognition weight emphasis, vertical quote accent bars, and active navigation indicators
-- **Terracotta Mist** (`#F3E5E1`) — Subtle tinted surface for selected cognition pills and active highlight states
-- **Sage Verification** (`#4E6E58`) — Muted semantic accent reserved strictly for "Action Completed / Feedback Verified" states
+## 2. 主题令牌与明暗双模式
+- **明暗模式**：主推浅色模式，内置一键深色模式切换（`data-mode="light" | "dark"`）。
+- **内置可切换视觉主题（`data-style`）**：
+  - `paper`（暖纸浮光 · 默认）：奶油暖雾 `#FAF7F2` + 珊瑚柿红 `#D95D39` + 鼠尾草验证绿 `#3B7A57`。
+  - `craft`（清透晨光）：雪白微灰 `#F6F7F9` + 清冽蓝 `#2563EB` + 翠绿验证 `#059669`。
+  - `jade`（幽兰清墨）：青白浅雾 `#F3F7F5` + 松烟青 `#0F766E` + 琥珀高光 `#D97706`。
 
-## 3. Typography Rules
-Editorial contrast between literary warmth and analytical precision:
-
-- **Editorial Display (Book Titles & Section Headlines):** `Instrument Serif` paired with `Noto Serif SC` — tight tracking (`-0.02em`), calm controlled scale (`24px`–`32px`), weight-driven hierarchy rather than oversized screaming headers. Used strictly for book titles, literary quotes, and editorial mastheads.
-- **UI & Reading Body:** `Satoshi` paired with `PingFang SC` / `Noto Sans SC` — clean geometric humanism, relaxed reading line-height (`1.68`), max measure `65ch` for reflections and notes (`14px`–`15px`).
-- **Analytical Data & Metadata:** `JetBrains Mono` — tabular numerals (`font-variant-numeric: tabular-nums`) exclusively for cognition trigger counts, percentage weights, timestamps, and feedback iteration markers (`12px`–`13px`).
-- **Banned Fonts:** `Inter`, `Roboto`, `Times New Roman`, `Georgia`, `Garamond`.
-
-## 4. Component Stylings
-- **Buttons:** Flat architectural precision with tactile `-1px` active depression. Primary actions use **Terracotta Seal** (`#B44C3B`) fill with Warm Alabaster text and softly rounded corners (`10px`). Secondary actions use transparent ghost fills with `1px` **Hairline Limestone** (`#E2DDD2`) borders. Zero outer glow shadows.
-- **Reading Note Entries (Excerpt + Reflection):** Avoid heavy boxed card clutter. Separate entries with generous vertical whitespace (`28px`) and `1px` top hairline rules. Book excerpts sit inside a **Soft Mineral Wash** (`#EFECE4`) inset block with a crisp `2px` **Terracotta Seal** left rule; user reflections sit directly below on open canvas with optional inline image thumbnails rounded to `10px`.
-- **AI Cognition Visualization Panel:** Clean editorial data visualization — replaces chunky default progress bars with refined proportional weight bars (thin `6px` precision tracks with monospaced trigger counts and percentage callouts) and an interactive typographic word-cloud canvas using calibrated opacity and scale shifts in Charcoal Ink and Terracotta Seal.
-- **ZhiXing Action & Feedback Card (3-Stage Progressive Flow):** Softly rounded container (`14px`) on **Pure Cotton Surface** (`#FCFBF8`) with whisper-soft warm shadow (`0 6px 24px rgba(26, 25, 24, 0.05)`). Structured into three visually distinct sequential bands: (1) User's Own Action Plan input first, (2) AI Blind-Spot Critique inset with subtle dashed hairline border, and (3) Real-World Feedback Log that updates the cognition status with a **Sage Verification** pill.
-- **Inputs & Markdown Editor:** Label positioned cleanly above input; focus state transitions border to **Terracotta Seal** (`#B44C3B`) with a restrained `2px` **Terracotta Mist** focus ring. No floating placeholder labels.
-- **Iconography:** Ultra-crisp `1.5px` stroke monochrome line icons (Lucide-style). Zero emojis anywhere in the interface.
-
-## 5. Layout Principles
-- **Asymmetric Three-Zone Desktop Workbench (1440px max-width):**
-  1. **Left Book Spine Sidebar (`220px`, collapsible):** Minimal library list showing book covers/titles, cross-book Cognition Atlas link, and Action Tracker.
-  2. **Center Editorial Stream (flexible ~52% width):** Focused book header, quick Markdown + image capture composer, and chronological "Excerpt + Reflection" stream with generous margins.
-  3. **Right Cognition & Action Studio (`420px` sticky panel):** Top half switches smoothly between **Cognition Weight Map** and **Typographic Word Cloud**; bottom half houses the interactive **Think → AI Critique → Act & Feed Back** module.
-- **Responsive Mobile Collapse (`< 768px`):** Collapses cleanly to a single-column reading and quick-capture experience with a compact top book switcher and a fixed bottom segmented switcher toggling between "Notes", "AI Insights", and "Action Loop". Minimum `44px` touch targets; zero horizontal overflow.
-
-## 6. Motion & Interaction
-- **Physics:** Weighty, calm spring transitions (`stiffness: 100, damping: 20`) — never linear, never bouncy-cartoonish.
-- **Reveal & Feedback:** Staggered opacity + subtle `6px` upward translation when AI clustering renders cognitive weights; smooth cross-fade when toggling between Weight Ranking and Word Cloud. Hardware-accelerated `transform` and `opacity` only.
-
-## 7. Anti-Patterns (Strictly Banned)
-- No emojis anywhere in labels, tabs, tags, or headings
-- No AI purple/blue neon gradients or glowing button shadows
-- No `Inter` font or generic serif fonts (`Times New Roman`, `Georgia`)
-- No pure `#000000` black or harsh `#FFFFFF` glare boxes with thick dark borders
-- No generic 3-column equal-width SaaS marketing cards
-- No fake fabricated telemetry metrics or `LABEL // 2025` cliché headers
-- No overlapping text on images or cluttered multi-row toolbars
+## 3. 排版规范
+- **UI 正文**：系统无衬线字体栈（`SF Pro` / `PingFang SC` / `Noto Sans SC`），正文 `15px`，行高 `1.7` 左右。
+- **书页原文与分享卡金句**：衬线体（`New York` / `Songti SC` / `Noto Serif SC`），与个人感悟形成克制的视觉区分。
+- **数据与权重**：等宽数字（`tabular-nums`），用于百分比权重、共振次数与时间戳。

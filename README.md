@@ -22,7 +22,22 @@
   - **零 Key 桥接模式**：一键复制结构化提示词给网页版 Gemini Pro，粘贴回结果即可本地自动渲染可视化。
 - **界面架构原则**：遵循「一屏只做一件事（渐进式披露）」，拆分为独立聚焦视图（沉浸记笔记 / AI 认知透视 / 知行合一行动卡）。
 
+## 快速启动（1.0 MVP）
+
+```bash
+npm install
+npm run dev
+```
+
+生产构建：
+
+```bash
+npm run build
+```
+
 ## 目录结构
 
+- `src/`：Vite + React + TypeScript 1.0 MVP 源码（`styles/tokens.css` 样式令牌与业务逻辑完全解耦）。
+- `docs/IO_SPEC.md`：核心实体数据模型、IndexedDB 本地优先存储与 AI 双模式（API 直连 + 零 Key 桥接）协议。
 - `.stitch/`：Stitch 设计系统 (`DESIGN.md`)、元数据与视觉探索设计稿。
 - `PROJECT_STATUS.json`：项目里程碑与功能进度的单一事实源。

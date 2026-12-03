@@ -1,0 +1,208 @@
+/* ==========================================================================
+   ZhiXing Reading — Decoupled Skin & Theme Token Architecture
+   All UI components consume ONLY these semantic CSS custom properties,
+   enabling zero-cost visual redesigns without touching React logic.
+   ========================================================================== */
+
+:root {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --font-serif: "New York", "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+  --font-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------------- THEME: 暖纸浮光 (paper) ---------------- */
+[data-style="paper"][data-mode="light"] {
+  --bg-canvas: #FAF7F2;
+  --bg-surface: #FFFFFF;
+  --bg-surface-soft: #F3EDE3;
+  --bg-glass: rgba(250, 247, 242, 0.84);
+  --bg-quote: #F6F1E8;
+  --border-hairline: rgba(45, 36, 28, 0.08);
+  --border-strong: rgba(45, 36, 28, 0.16);
+  --ink-primary: #201C18;
+  --ink-secondary: #62584D;
+  --ink-muted: #988C7E;
+  --accent: #D95D39;
+  --accent-hover: #C24B29;
+  --accent-soft: #FDF0EB;
+  --accent-border: rgba(217, 93, 57, 0.24);
+  --success: #3B7A57;
+  --success-soft: #EEF6F1;
+  --danger: #C53030;
+  --danger-soft: #FFF5F5;
+  --shadow-card: 0 2px 6px rgba(68, 48, 30, 0.035), 0 12px 32px -12px rgba(68, 48, 30, 0.08);
+  --shadow-float: 0 16px 40px -10px rgba(68, 48, 30, 0.14), 0 0 0 1px rgba(45, 36, 28, 0.06);
+  --ambient-1: rgba(217, 93, 57, 0.075);
+  --ambient-2: rgba(229, 152, 90, 0.085);
+  --orb-1-bg: linear-gradient(145deg, #E26B46 0%, #C44625 100%);
+  --orb-2-bg: linear-gradient(145deg, #FDF2EB 0%, #F9DFD2 100%);
+  --orb-3-bg: linear-gradient(145deg, #FAF6EE 0%, #EFE5D5 100%);
+  --orb-2-ink: #8C2D14;
+  --orb-3-ink: #574534;
+  --poster-bg: linear-gradient(160deg, #FFFDF9 0%, #F7EFE4 100%);
+}
+
+[data-style="paper"][data-mode="dark"] {
+  --bg-canvas: #141210;
+  --bg-surface: #1D1A17;
+  --bg-surface-soft: #27231F;
+  --bg-glass: rgba(24, 21, 18, 0.84);
+  --bg-quote: rgba(255, 244, 230, 0.045);
+  --border-hairline: rgba(255, 240, 224, 0.08);
+  --border-strong: rgba(255, 240, 224, 0.17);
+  --ink-primary: #F5EFE6;
+  --ink-secondary: #B2A699;
+  --ink-muted: #7C7064;
+  --accent: #EE7A56;
+  --accent-hover: #F59476;
+  --accent-soft: rgba(238, 122, 86, 0.15);
+  --accent-border: rgba(238, 122, 86, 0.3);
+  --success: #62B585;
+  --success-soft: rgba(98, 181, 133, 0.14);
+  --danger: #FC8181;
+  --danger-soft: rgba(252, 129, 129, 0.12);
+  --shadow-card: 0 1px 0 rgba(255, 244, 230, 0.04) inset, 0 18px 36px -14px rgba(0, 0, 0, 0.65);
+  --shadow-float: 0 22px 50px -10px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 240, 224, 0.09);
+  --ambient-1: rgba(238, 122, 86, 0.12);
+  --ambient-2: rgba(232, 166, 107, 0.08);
+  --orb-1-bg: linear-gradient(145deg, #E26B46 0%, #B84222 100%);
+  --orb-2-bg: linear-gradient(145deg, #2D231E 0%, #3E2A22 100%);
+  --orb-3-bg: linear-gradient(145deg, #25211D 0%, #312B25 100%);
+  --orb-2-ink: #FADCD0;
+  --orb-3-ink: #E5D6C5;
+  --poster-bg: linear-gradient(160deg, #211D19 0%, #161311 100%);
+}
+
+/* ---------------- THEME: 清透晨光 (craft) ---------------- */
+[data-style="craft"][data-mode="light"] {
+  --bg-canvas: #F6F7F9;
+  --bg-surface: #FFFFFF;
+  --bg-surface-soft: #F0F3F8;
+  --bg-glass: rgba(255, 255, 255, 0.82);
+  --bg-quote: #F4F7FC;
+  --border-hairline: rgba(17, 24, 39, 0.075);
+  --border-strong: rgba(17, 24, 39, 0.15);
+  --ink-primary: #111827;
+  --ink-secondary: #525B6B;
+  --ink-muted: #8B95A5;
+  --accent: #2563EB;
+  --accent-hover: #1D4ED8;
+  --accent-soft: #EFF6FF;
+  --accent-border: rgba(37, 99, 235, 0.22);
+  --success: #059669;
+  --success-soft: #ECFDF5;
+  --danger: #DC2626;
+  --danger-soft: #FEF2F2;
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 30px -10px rgba(15, 23, 42, 0.07);
+  --shadow-float: 0 14px 36px -8px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(15, 23, 42, 0.05);
+  --ambient-1: rgba(37, 99, 235, 0.065);
+  --ambient-2: rgba(14, 165, 233, 0.055);
+  --orb-1-bg: linear-gradient(145deg, #3B82F6 0%, #1D4ED8 100%);
+  --orb-2-bg: linear-gradient(145deg, #EFF6FF 0%, #DBEAFE 100%);
+  --orb-3-bg: linear-gradient(145deg, #F8FAFC 0%, #EEF2FF 100%);
+  --orb-2-ink: #1E3A8A;
+  --orb-3-ink: #312E81;
+  --poster-bg: linear-gradient(160deg, #FFFFFF 0%, #F0F5FF 100%);
+}
+
+[data-style="craft"][data-mode="dark"] {
+  --bg-canvas: #0B0D11;
+  --bg-surface: #14171F;
+  --bg-surface-soft: #1C202B;
+  --bg-glass: rgba(20, 23, 31, 0.82);
+  --bg-quote: rgba(255, 255, 255, 0.04);
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --ink-primary: #F3F5F9;
+  --ink-secondary: #9CA6B8;
+  --ink-muted: #677285;
+  --accent: #60A5FA;
+  --accent-hover: #93C5FD;
+  --accent-soft: rgba(96, 165, 250, 0.14);
+  --accent-border: rgba(96, 165, 250, 0.3);
+  --success: #34D399;
+  --success-soft: rgba(52, 211, 153, 0.13);
+  --danger: #F87171;
+  --danger-soft: rgba(248, 113, 113, 0.12);
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 16px 36px -14px rgba(0, 0, 0, 0.65);
+  --shadow-float: 0 20px 48px -10px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --ambient-1: rgba(59, 130, 246, 0.14);
+  --ambient-2: rgba(56, 189, 248, 0.08);
+  --orb-1-bg: linear-gradient(145deg, #3B82F6 0%, #1D4ED8 100%);
+  --orb-2-bg: linear-gradient(145deg, #1E293B 0%, #1E3A5F 100%);
+  --orb-3-bg: linear-gradient(145deg, #1B1F2E 0%, #242A40 100%);
+  --orb-2-ink: #DBEAFE;
+  --orb-3-ink: #C7D2FE;
+  --poster-bg: linear-gradient(160deg, #161B26 0%, #0E131D 100%);
+}
+
+/* ---------------- THEME: 幽兰清墨 (jade) ---------------- */
+[data-style="jade"][data-mode="light"] {
+  --bg-canvas: #F3F7F5;
+  --bg-surface: #FFFFFF;
+  --bg-surface-soft: #E9F0ED;
+  --bg-glass: rgba(247, 251, 249, 0.84);
+  --bg-quote: #EEF5F3;
+  --border-hairline: rgba(15, 42, 37, 0.08);
+  --border-strong: rgba(15, 42, 37, 0.16);
+  --ink-primary: #10211E;
+  --ink-secondary: #4C635F;
+  --ink-muted: #829692;
+  --accent: #0F766E;
+  --accent-hover: #0D5F59;
+  --accent-soft: #E6F6F4;
+  --accent-border: rgba(15, 118, 110, 0.24);
+  --success: #15803D;
+  --success-soft: #ECFDF3;
+  --danger: #DC2626;
+  --danger-soft: #FEF2F2;
+  --shadow-card: 0 2px 6px rgba(15, 58, 52, 0.03), 0 12px 32px -12px rgba(15, 58, 52, 0.08);
+  --shadow-float: 0 14px 36px -8px rgba(15, 58, 52, 0.13), 0 0 0 1px rgba(15, 42, 37, 0.06);
+  --ambient-1: rgba(15, 118, 110, 0.085);
+  --ambient-2: rgba(217, 119, 6, 0.06);
+  --orb-1-bg: linear-gradient(145deg, #14968C 0%, #0B5D56 100%);
+  --orb-2-bg: linear-gradient(145deg, #E8F8F5 0%, #CCECE6 100%);
+  --orb-3-bg: linear-gradient(145deg, #FEF8EC 0%, #FDEAC8 100%);
+  --orb-2-ink: #0B4F4A;
+  --orb-3-ink: #8A4B08;
+  --poster-bg: linear-gradient(160deg, #FFFFFF 0%, #EAF4F1 100%);
+}
+
+[data-style="jade"][data-mode="dark"] {
+  --bg-canvas: #0A1110;
+  --bg-surface: #121D1B;
+  --bg-surface-soft: #1A2825;
+  --bg-glass: rgba(14, 23, 21, 0.84);
+  --bg-quote: rgba(210, 245, 238, 0.045);
+  --border-hairline: rgba(210, 245, 238, 0.08);
+  --border-strong: rgba(210, 245, 238, 0.17);
+  --ink-primary: #ECF6F4;
+  --ink-secondary: #94B0AA;
+  --ink-muted: #5F7A74;
+  --accent: #2DD4BF;
+  --accent-hover: #5EEAD4;
+  --accent-soft: rgba(45, 212, 191, 0.14);
+  --accent-border: rgba(45, 212, 191, 0.3);
+  --success: #4ADE80;
+  --success-soft: rgba(74, 222, 128, 0.14);
+  --danger: #F87171;
+  --danger-soft: rgba(248, 113, 113, 0.12);
+  --shadow-card: 0 1px 0 rgba(210, 245, 238, 0.04) inset, 0 18px 36px -14px rgba(0, 0, 0, 0.65);
+  --shadow-float: 0 20px 48px -10px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(210, 245, 238, 0.09);
+  --ambient-1: rgba(45, 212, 191, 0.12);
+  --ambient-2: rgba(251, 191, 36, 0.07);
+  --orb-1-bg: linear-gradient(145deg, #14B8A6 0%, #0F766E 100%);
+  --orb-2-bg: linear-gradient(145deg, #162B28 0%, #1C3D38 100%);
+  --orb-3-bg: linear-gradient(145deg, #272216 0%, #372D18 100%);
+  --orb-2-ink: #CCFBF1;
+  --orb-3-ink: #FDE68A;
+  --poster-bg: linear-gradient(160deg, #142220 0%, #0B1312 100%);
+}
