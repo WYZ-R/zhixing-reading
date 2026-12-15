@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <!-- Warm paper outer canvas -->
+  <rect width="512" height="512" rx="112" fill="#F6F3EC"/>
+  <!-- Back stacked index card -->
+  <rect x="108" y="96" width="296" height="304" rx="34" fill="#EFEAE0" stroke="#DDD5C7" stroke-width="6"/>
+  <!-- Front physical index card -->
+  <rect x="86" y="128" width="340" height="296" rx="36" fill="#FFFDF9" stroke="#E7E1D6" stroke-width="8"/>
+  <!-- Three Morandi category dots -->
+  <circle cx="144" cy="182" r="14" fill="#3F627A"/>
+  <circle cx="188" cy="182" r="14" fill="#9B5B3B"/>
+  <circle cx="232" cy="182" r="14" fill="#3E6B52"/>
+  <!-- Index ruling hairline -->
+  <line x1="128" y1="224" x2="384" y2="224" stroke="#E7E1D6" stroke-width="6" stroke-linecap="round"/>
+  <!-- Refined CardLoop emblem lines -->
+  <rect x="128" y="258" width="184" height="20" rx="10" fill="#24221F"/>
+  <rect x="128" y="302" width="240" height="14" rx="7" fill="#6E6960" opacity="0.65"/>
+  <rect x="128" y="336" width="156" height="14" rx="7" fill="#A09A8E" opacity="0.65"/>
+  <!-- Subtle loop ring accent in bottom right -->
+  <circle cx="352" cy="350" r="28" stroke="#24221F" stroke-width="10" fill="none"/>
+  <path d="M372 330L382 320" stroke="#24221F" stroke-width="10" stroke-linecap="round"/>
+</svg>

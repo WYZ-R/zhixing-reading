@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'PingFang SC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont,
+      'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+    background-color: #F6F3EC;
+    color: #24221F;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: hidden;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: #F6F3EC;
+    /* Subtle archival paper micro-grain */
+    background-image: radial-gradient(
+        rgba(36, 34, 31, 0.028) 0.75px,
+        transparent 0.75px
+      ),
+      radial-gradient(rgba(155, 91, 59, 0.018) 0.75px, #F6F3EC 0.75px);
+    background-size: 26px 26px;
+    background-position: 0 0, 13px 13px;
+    color: #24221F;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* Custom subtle scrollbars */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #DDD5C7;
+    border-radius: 9999px;
+  }
+}
+
+@layer components {
+  .index-card {
+    @apply bg-card border border-line rounded-2xl shadow-card;
+  }
+
+  .index-card-interactive {
+    @apply index-card transition-all duration-200 ease-out active:scale-[0.992] hover:border-[#D9D0C2] hover:shadow-card-lifted;
+  }
+
+  .touch-target {
+    min-height: 44px;
+  }
+
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .safe-top {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+}
+
+/* Restrained 3D index-card flip transition (280ms ease-out) */
+.flip-stage {
+  perspective: 1400px;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  transform-style: preserve-3d;
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flip-card-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-face-back {
+  transform: rotateY(180deg);
+}
+
+/* Gentle paper reveal transition for secondary sections */
+@keyframes paperFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-paper-in {
+  animation: paperFadeUp 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Hide horizontal scrollbar on filter pill strip */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

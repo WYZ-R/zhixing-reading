@@ -1,63 +1,21 @@
 {
-  "project": "知行书房 · ZhiXing Reading",
-  "updatedAt": "2026-12-03",
-  "nodes": [
-    {
-      "id": "discovery",
-      "title": "需求定位与知行合一闭环对齐",
-      "status": "done",
-      "files": ["README.md"],
-      "updatedAt": "2026-12-03"
-    },
-    {
-      "id": "ui-exploration",
-      "title": "UI 审美探索与参考图定稿（单屏聚焦解耦架构 v1）",
-      "status": "done",
-      "files": [".stitch/DESIGN.md", ".stitch/metadata.json"],
-      "updatedAt": "2026-12-03"
-    },
-    {
-      "id": "io-spec",
-      "title": "输入输出数据结构与 AI 双模式（API + 零 Key 桥接）规格",
-      "status": "done",
-      "files": ["docs/IO_SPEC.md"],
-      "updatedAt": "2026-12-03"
-    },
-    {
-      "id": "mvp-dev",
-      "title": "MVP Web 应用开发（笔记流 / 权重词云 / 知行反哺卡）",
-      "status": "done",
-      "files": [
-        "src/App.tsx",
-        "src/storage/db.ts",
-        "src/ai/prompts.ts",
-        "src/ai/parser.ts",
-        "src/ai/client.ts",
-        "src/components/NotesView.tsx",
-        "src/components/CognitionView.tsx",
-        "src/components/ActionView.tsx",
-        "src/components/ShareCardModal.tsx"
-      ],
-      "updatedAt": "2026-12-03"
-    },
-    {
-      "id": "cloud-sync",
-      "title": "v1.1 GitHub 私有 Gist 多端双向自动同步（手机 ↔ 电脑）",
-      "status": "done",
-      "files": [
-        "src/sync/gistSync.ts",
-        "src/components/SettingsModal.tsx",
-        "src/components/TopBar.tsx",
-        "src/App.tsx"
-      ],
-      "updatedAt": "2026-12-03"
-    },
-    {
-      "id": "launch-feedback",
-      "title": "小红书作品发布与市场反馈反哺",
-      "status": "pending",
-      "files": [],
-      "updatedAt": "2026-12-03"
-    }
-  ]
+  "project": "CardLoop · 知行索引卡",
+  "version": "2.0.0",
+  "updatedAt": "2026-12-15",
+  "storageKey": "cardloop_v1_data",
+  "architecture": {
+    "stack": [
+      "React 18",
+      "TypeScript",
+      "Vite 6",
+      "Tailwind CSS 3",
+      "lucide-react",
+      "vite-plugin-pwa"
+    ],
+    "tabs": [
+      "今日（主动提取翻卡 + 待实战微动作）",
+      "卡盒（全文检索 + 用途/书目/已内化筛选 + 标准/紧凑切换）",
+      "新建 / 导入（10 秒手工渐进建卡 + 外挂 AI Prompt 与容错 JSON 导入）"
+    ]
+  }
 }
